@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brasa &amp; Pão — Smash &amp; Pedidos</title>
+  <style>
+    :root {
+      --bg: #14110f;
+      --card: #1f1a17;
+      --accent: #e06d24;
+      --accent-dark: #b95212;
+      --text: #f7f2ec;
+      --muted: #b9ada2;
+      --border: #332a24;
+      --ok: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px 16px 96px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(160deg, #2b1d14 0%, #171311 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(224, 109, 36, 0.16);
+      color: #ff9854;
+      border: 1px solid rgba(224, 109, 36, 0.4);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .info-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #ffb07a;
+      margin: 18px 0 10px;
+    }
+
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .item-name {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .item-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ff9854;
+      white-space: nowrap;
+    }
+
+    .item-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      background: #14110f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      background: transparent;
+      color: var(--text);
+      border: none;
+      width: 34px;
+      height: 34px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-val {
+      min-width: 28px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .obs-input {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .obs-input::placeholder {
+      color: #8f847a;
+    }
+
+    .checkout-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(20, 17, 15, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .checkout-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .total-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .total-val {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .btn-whats {
+      background: var(--ok);
+      color: #0b1910;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      flex: 1;
+      max-width: 240px;
+    }
+
+    .btn-whats:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <span class="badge">DELIVERY RÁPIDO • SEM TAXA DE APP</span>
+      <h1>Brasa &amp; Pão</h1>
+      <p class="subtitle">Smash burger na chapa quente, pão macio e combo direto no WhatsApp em 1 clique.</p>
+      <div class="info-row">
+        <span class="info-pill">🕒 Ter a Dom • 18h às 23h30</span>
+        <span class="info-pill">🛵 Entrega própria</span>
+      </div>
+    </header>
+
+    <h2 class="section-title">Combos que valem mais</h2>
+
+    <div class="item" data-name="Combo Casal da Casa (2 Brasas + Batata + Refri)" data-price="64.90">
+      <div class="item-top">
+        <div>
+          <div class="item-name">Combo Casal da Casa</div>
+          <p class="item-desc">2 Brasa Duplo + 1 porção de batata rústica + 1 refrigerante 1L.</p>
+        </div>
+        <div class="item-price">R$ 64,90</div>
+      </div>
+      <div class="item-actions">
+        <span class="item-desc">Mais pedido da noite</span>
+        <div class="qty-box">
+          <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+          <span class="qty-val">0</span>
+          <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Lanches &amp; Extras</h2>
+
+    <div class="item" data-name="Brasa Duplo" data-price="28.90">
+      <div class="item-top">
+        <div>
+          <div class="item-name">Brasa Duplo</div>
+          <p class="item-desc">Dois smash burgers 90g, cheddar fatiado, bacon crocante e molho da casa.</p>
+        </div>
+        <div class="item-price">R$ 28,90</div>
+      </div>
+      <div class="item-actions">
+        <span class="item-desc">Clássico da casa</span>
+        <div class="qty-box">
+          <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+          <span class="qty-val">0</span>
+          <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="item" data-name="Batata Rústica com Cheddar e Bacon" data-price="21.00">
+      <div class="item-top">
+        <div>
+          <div class="item-name">Batata Rústica Especial</div>
+          <p class="item-desc">Crocante por fora, macia por dentro, com cheddar cremoso e cubos de bacon.</p>
+        </div>
+        <div class="item-price">R$ 21,00</div>
+      </div>
+      <div class="item-actions">
+        <span class="item-desc">Ideal para acompanhar</span>
+        <div class="qty-box">
+          <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+          <span class="qty-val">0</span>
+          <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Observações do pedido</h2>
+    <input
+      id="obs"
+      class="obs-input"
+      type="text"
+      placeholder="Ex.: tirar cebola, ponto da carne, endereço ou troco..."
+    />
+  </div>
+
+  <div class="checkout-bar">
+    <div class="checkout-inner">
+      <div>
+        <div class="total-label">Total estimado</div>
+        <div class="total-val" id="total">R$ 0,00</div>
+      </div>
+      <button class="btn-whats" onclick="sendOrder()">Pedir no WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "5522999999999"; // Substitua pelo número com DDI + DDD + número
+
+    function formatBRL(value) {
+      return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function updateTotal() {
+      let total = 0;
+      document.querySelectorAll(".item").forEach((el) => {
+        const price = parseFloat(el.dataset.price);
+        const qty = parseInt(el.querySelector(".qty-val").textContent, 10);
+        total += price * qty;
+      });
+      document.getElementById("total").textContent = formatBRL(total);
+    }
+
+    function changeQty(btn, delta) {
+      const valEl = btn.parentElement.querySelector(".qty-val");
+      const current = parseInt(valEl.textContent, 10);
+      const next = Math.max(0, current + delta);
+      valEl.textContent = next;
+      updateTotal();
+    }
+
+    function sendOrder() {
+      const lines = [];
+      let total = 0;
+
+      document.querySelectorAll(".item").forEach((el) => {
+        const name = el.dataset.name;
+        const price = parseFloat(el.dataset.price);
+        const qty = parseInt(el.querySelector(".qty-val").textContent, 10);
+        if (qty > 0) {
+          lines.push(`• ${qty}x ${name} (${formatBRL(price * qty)})`);
+          total += price * qty;
+        }
+      });
+
+      const obs = document.getElementById("obs").value.trim();
+
+      let msg = "Olá! Vim pela vitrine do *Brasa & Pão* e quero fazer um pedido:\n\n";
+      if (lines.length > 0) {
+        msg += lines.join("\n") + `\n\n*Total estimado:* ${formatBRL(total)}`;
+      } else {
+        msg += "Quero ver o cardápio completo e fazer um pedido.";
+      }
+
+      if (obs) {
+        msg += `\n*Observações:* ${obs}`;
+      }
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
